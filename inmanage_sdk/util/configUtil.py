@@ -60,9 +60,13 @@ class configUtil():
                     return model_info.get("common"), platform
                 elif len(model_keys) >= 1:
                     model_keys.sort()
+                    if bmcVersion is None:
+                        if model_info.get('common'):
+                            return model_info.get("common"), platform
+                        return "Error: Not find interface of {0}".format(productName), None
 
                     if float(bmcVersion) < float(model_keys[0]):
-                        return model_info.get("common")
+                        return model_info.get("common"), platform
                     if len(model_keys) > 1:
                         for i in range(len(model_keys) - 1):
                             if float(model_keys[i]) <= float(bmcVersion) < float(model_keys[i + 1]):
@@ -84,27 +88,23 @@ class configUtil():
 
         for key, value in modeldict.items():
             if pn in value:
-                return interfacedict.get(key).get("platform")
+                interface_info = interfacedict.get(key)
+                if interface_info:
+                    return interface_info.get("platform")
+                break
         return hosttype
 
-    def getModelSupport(self, model="KR"):
+    def getModelSupport(self, model):
         # try:
         yaml1 = open(modelRoute)
         content = yaml.load(yaml1, Loader=yaml.BaseLoader)
         yaml1.close()
-        ks_list = []
         nf_list = []
         for key in content.keys():
             values = content.get(key)
             for value in values:
-                if "KR" in value and model=="KR":
-                    ks_list.append(value)
-                elif "KR" not in value and model=="NF":
-                    nf_list.append(value)
-        if model=="KR":
-            return list(ks_list)
-        else:
-            return list(nf_list)
+                nf_list.append(value)
+        return list(nf_list)
         
 
     # xmlfilepath 文件路径

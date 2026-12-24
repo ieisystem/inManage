@@ -9402,11 +9402,11 @@ class CommonM5(Base):
         return result
 
     def _validate_64_str(self, input_str):
-        pattern = '^[a-zA-Z0-9\-\_\. ]{1,64}$'
+        pattern = r'^[a-zA-Z0-9\-\_\. ]{1,64}$'
         return bool(re.search(pattern, input_str, re.I))
 
     def _validate_128_str(self, input_str):
-        pattern = '^[a-zA-Z0-9\-\_\. ]{1,128}$'
+        pattern = r'^[a-zA-Z0-9\-\_\. ]{1,128}$'
         return bool(re.search(pattern, input_str, re.I))
 
     def _validate_2_str(self, input_str):
@@ -14266,12 +14266,12 @@ def setNCSI(client, args):
     }
 
     r = RestFunc.setNCSIModeM5ByRest(client, data)
-    if ncsimode.get('code') == 0 and ncsimode.get('data') is not None:
+    if r.get('code') == 0:
         result.State('Success')
-        result.Message(["change NSCI complete"])
+        result.Message(["change NCSI complete"])
     else:
         result.State('Failure')
-        result.Message(["change NSCI settings error"])
+        result.Message(["change NCSI settings error"])
     return result
 
 

@@ -103,8 +103,8 @@ def checkBMCZone(bmczone_raw):
         return 1
 
 def checkRawZone(z):
-    p1 = '^((\-?(([0-9]|10|11)(\.5)?|12)|12(\.5)?|13(\.5)?)|14)$'
-    p2 = '^((\-?(([0-9]|10|11|12))|12?|13?)|14)$'
+    p1 = r'^((\-?(([0-9]|10|11)(\.5)?|12)|12(\.5)?|13(\.5)?)|14)$'
+    p2 = r'^((\-?(([0-9]|10|11|12))|12?|13?)|14)$'
     if re.search(p1, z, re.I):
         if re.search(p2, z, re.I):
             return 1  # 整点
@@ -221,8 +221,8 @@ def checkPrefix(prefix):
 
 
 def checkDomainName(dm):
-    dn = '^([\da-zA-Z]+[\w\-]*\.)*([\da-zA-Z]+[\w\-]*)+\.([\da-zA-Z]+[\w\-]*)+$'
-    dnd = '^([\d]+\.)*[\d]+\.[\d]+$'
+    dn = r'^([\da-zA-Z]+[\w\-]*\.)*([\da-zA-Z]+[\w\-]*)+\.([\da-zA-Z]+[\w\-]*)+$'
+    dnd = r'^([\d]+\.)*[\d]+\.[\d]+$'
     if re.search(dn,dm,re.I) and not re.search(dnd,dm,re.I):
         return True
     return False
