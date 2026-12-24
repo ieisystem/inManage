@@ -93,7 +93,7 @@ class HostTypeClient():
         if len(result) == 0:
             userInfo = self.getUserInfo(args)
             if userInfo == "":
-                return userInfo(args)
+                return ""
             else:
                 return [userInfo]
         arr = result.split(" ")

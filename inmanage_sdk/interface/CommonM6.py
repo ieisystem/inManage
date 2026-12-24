@@ -11912,7 +11912,7 @@ class CommonM6(Base):
             elif args.fileurl == "..":
                 file_name = file_name_init
                 file_path = os.path.abspath("..")
-            elif re.search("^[C-Zc-z]\:$", args.fileurl, re.I):
+            elif re.search(r"^[C-Zc-z]\:$", args.fileurl, re.I):
                 file_name = file_name_init
                 file_path = os.path.abspath(args.fileurl + "\\")
             else:
@@ -12184,11 +12184,11 @@ class CommonM6(Base):
         return res
 
     def _validate_64_str(self, input_str):
-        pattern = '^[a-zA-Z0-9\-\_\. ]{1,64}$'
+        pattern = r'^[a-zA-Z0-9\-\_\. ]{1,64}$'
         return bool(re.search(pattern, input_str, re.I))
 
     def _validate_128_str(self, input_str):
-        pattern = '^[a-zA-Z0-9\-\_\. ]{1,128}$'
+        pattern = r'^[a-zA-Z0-9\-\_\. ]{1,128}$'
         return bool(re.search(pattern, input_str, re.I))
 
     def _validate_2_str(self, input_str):

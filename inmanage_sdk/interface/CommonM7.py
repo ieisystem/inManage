@@ -2098,7 +2098,7 @@ class CommonM7(CommonM6):
         elif args.fileurl == "..":
             file_name = file_name_init
             file_path = os.path.abspath("..")
-        elif re.search("^[C-Zc-z]\:$", args.fileurl, re.I):
+        elif re.search(r"^[C-Zc-z]\:$", args.fileurl, re.I):
             file_name = file_name_init
             file_path = os.path.abspath(args.fileurl + "\\")
         else:
@@ -2217,7 +2217,7 @@ class CommonM7(CommonM6):
         elif args.fileurl == "..":
             file_name = file_name_init
             file_path = os.path.abspath("..")
-        elif re.search("^[C-Zc-z]\:$", args.fileurl, re.I):
+        elif re.search(r"^[C-Zc-z]\:$", args.fileurl, re.I):
             file_name = file_name_init
             file_path = os.path.abspath(args.fileurl + "\\")
         else:
@@ -2652,7 +2652,7 @@ class CommonM7(CommonM6):
 
         self.wirte_log(log_path, "Upload File", "Network Ping OK", "")
         # checkname
-        p = '\.hpms?$'
+        p = r'\.hpms?$'
         file_name = os.path.basename(args.url)
         if not re.search(p, file_name, re.I):
             result.State("Failure")
@@ -4600,7 +4600,7 @@ class CommonM7(CommonM6):
                     res.Message(["not need -E parameter while add mac firewall"])
                     RestFunc.logout(client)
                     return res
-                p = '^([0-9a-fA-F]{2})(([/\s:][0-9a-fA-F]{2}){5})$'
+                p = r'^([0-9a-fA-F]{2})(([/\s:][0-9a-fA-F]{2}){5})$'
                 if not re.search(p, str(args.start), re.I):
                     res.State("Failure")
                     res.Message(["Invalid Mac Address. Input mac address, eg, 00:02:50:BE:24:2D"])

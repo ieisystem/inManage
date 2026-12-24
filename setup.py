@@ -18,7 +18,7 @@ def version():
     with io.open('inmanage.py') as input_file:
         for line in input_file:
             if line.startswith('__version__'):
-                return ast.parse(line).body[0].value.s
+                return ast.literal_eval(ast.parse(line).body[0].value)
 
 
 with io.open('README.md') as readme:

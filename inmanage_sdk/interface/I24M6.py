@@ -9,6 +9,7 @@ from Base import hexReverse
 from CommonM6 import CommonM6
 from inmanage_sdk.interface.ResEntity import (
     ResultBean,
+    fwBean,
     fwSingleBean,
     Fan,
     FanBean,

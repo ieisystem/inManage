@@ -36,4 +36,13 @@ CommonM8:
 OpenBmcM7:
   platform: M7
   common: OpenBmcM7
+NS5160M6:
+  platform: M6
+  common: NS5160M6
+NF3290M8:
+  platform: M8
+  common: NF3290M8
+NF3290A8:
+  platform: M8
+  common: NF3290A8
 

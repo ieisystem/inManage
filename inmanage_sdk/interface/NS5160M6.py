@@ -253,7 +253,7 @@ class NS5160M6(CommonM6):
 
         wirte_log(log_path, "Upload File", "Network Ping OK", "")
         # checkname
-        p = '\.hpm$'
+        p = r'\.hpm$'
         file_name = os.path.basename(args.url)
         if not re.search(p, file_name, re.I):
             result.State("Failure")

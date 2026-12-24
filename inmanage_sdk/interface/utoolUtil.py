@@ -438,7 +438,7 @@ def formatFileurl(client, fileurl, type, defaultname):
         file_name = ""
         file_path = os.path.abspath("..")
         fileurl = os.path.join(file_path, file_name)
-    elif re.search("^[C-Zc-z]\:$",fileurl,re.I):
+    elif re.search(r"^[C-Zc-z]\:$",fileurl,re.I):
         file_name = ""
         file_path = os.path.abspath(fileurl + "\\")
         fileurl = os.path.join(file_path, file_name)
@@ -477,7 +477,7 @@ def formatFileurl(client, fileurl, type, defaultname):
         renameflag = False
         if type != 0:
             if extension != "":
-                p = '\.' + extension[1:] + '$'
+                p = r'\.' + extension[1:] + '$'
                 if not re.search(p, file_name, re.I):
                     return False, "Filename should be xxx" + extension
     if not os.path.exists(file_path):

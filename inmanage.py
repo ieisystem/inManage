@@ -7,6 +7,7 @@ import os
 import sys
 import json
 import signal
+import threading
 from importlib import import_module
 from inmanage_sdk.command import RestFunc
 import time
@@ -39,17 +40,25 @@ ERR_dict = {
 
 
 def main(params):
+    client = None
 
     def logout(signum, frame):
-        if hasattr(client, "header"):
-            RestFunc.logout(client)
+        if client is not None and hasattr(client, "header"):
+            try:
+                RestFunc.logout(client)
+            except Exception:
+                pass
 
-    signal.signal(signal.SIGINT, logout)
-    signal.signal(signal.SIGTERM, logout)
-    signal.signal(signal.SIGABRT, logout)
-    # windows下注释下面两行
-    signal.signal(signal.SIGHUP, logout)
-    signal.signal(signal.SIGQUIT, logout)
+    # Only the main thread can register signal handlers, and some signals
+    # (SIGHUP/SIGQUIT) do not exist on Windows.
+    if threading.current_thread() is threading.main_thread():
+        for sig_name in ('SIGINT', 'SIGTERM', 'SIGABRT', 'SIGHUP', 'SIGQUIT'):
+            sig = getattr(signal, sig_name, None)
+            if sig is not None:
+                try:
+                    signal.signal(sig, logout)
+                except (ValueError, OSError):
+                    pass
     res = {}
     if not INMANAGE_EXIST:
         res['State'] = "Failure"
@@ -60,11 +69,7 @@ def main(params):
     args.port = None
     configutil = configUtil.configUtil()
     if args.subcommand is not None:
-        if args.subcommand == 'support_model':
-            res['State'] = "Success"
-            res['Message'] = configutil.getModelSupport("KR")
-            return res
-        elif args.subcommand == 'support_model_nf':
+        if args.subcommand == 'support_model_nf':
             res['State'] = "Success"
             res['Message'] = configutil.getModelSupport("NF")
             return res
@@ -87,7 +92,12 @@ def main(params):
         res['State'] = "Failure"
         res['Message'] = ["please input a subcommand"]
         return res
-    targetMed = getattr(obj, args.subcommand)
+    try:
+        targetMed = getattr(obj, args.subcommand)
+    except AttributeError:
+        res['State'] = "Failure"
+        res['Message'] = ["Subcommand '{0}' is not supported on this model ({1})".format(args.subcommand, impl)]
+        return res
     client = RequestClient.RequestClient()
     client.setself(
         args.host,
@@ -99,9 +109,8 @@ def main(params):
     try:
         resultJson = targetMed(client, args)
     except Exception as e:
-
         res['State'] = "Failure"
-        res['Message'] = ["Error occurs, request failed..."]
+        res['Message'] = ["Error occurs, request failed: {0}".format(e)]
         return res
     sortedRes = collections.OrderedDict()
     sortedRes["State"] = resultJson.State

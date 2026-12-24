@@ -2856,8 +2856,7 @@ def login_M6(client):
                     "X-CSRFToken": response.json()["CSRFToken"],
                     "Cookie": response.headers["set-cookie"]
                 }
-    except:
-        logger.operationLog.error("login failed.", exc_info=True)
+    except Exception:
         headers = {}
     return headers
 

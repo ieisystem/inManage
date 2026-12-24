@@ -1605,7 +1605,7 @@ class CommonM8(Base):
         def checkGroupName(name):
             # 角色组名称是一个64字母数字组成的字串。
             # 允许特殊字符如连字符和下划线。
-            dn = '^[\da-zA-Z\-_]{1,64}$'
+            dn = r'^[\da-zA-Z\-_]{1,64}$'
             if re.search(dn, name, re.I):
                 return True
             return False
@@ -1615,7 +1615,7 @@ class CommonM8(Base):
             # 开头字符必须是字母。
             # 允许特殊字符如点(.)，逗号(,)，连字符(-)，下划线(_)，等于号(=)。
             # 范例: cn=manager,ou=login, dc=domain,dc=com
-            dn = '^[a-zA-Z][a-zA-Z\-_\.\,\=]{5,127}$'
+            dn = r'^[a-zA-Z][a-zA-Z\-_\.\,\=]{5,127}$'
             if re.search(dn, s, re.I):
                 return True
             return False
@@ -1721,7 +1721,7 @@ class CommonM8(Base):
         def checkGroupName(name):
             # 角色组名称是一个64字母数字组成的字串。
             # 允许特殊字符如连字符和下划线。
-            dn = '^[\da-zA-Z\-_]{1,64}$'
+            dn = r'^[\da-zA-Z\-_]{1,64}$'
             if re.search(dn, name, re.I):
                 return True
             return False
@@ -1731,7 +1731,7 @@ class CommonM8(Base):
             # 开头字符必须是字母。
             # 允许特殊字符如点(.)，逗号(,)，连字符(-)，下划线(_)，等于号(=)。
             # 范例: cn=manager,ou=login, dc=domain,dc=com
-            dn = '^[a-zA-Z][a-zA-Z\-_\.\,\=]{5,127}$'
+            dn = r'^[a-zA-Z][a-zA-Z\-_\.\,\=]{5,127}$'
             if re.search(dn, s, re.I):
                 return True
             return False
@@ -2173,7 +2173,7 @@ class CommonM8(Base):
         def checkGroupName(name):
             # 角色组名称是一个64字母数字组成的字串。
             # 允许特殊字符如连字符和下划线。
-            dn = '^[\da-zA-Z\-_]{1,64}$'
+            dn = r'^[\da-zA-Z\-_]{1,64}$'
             if re.search(dn, name, re.I):
                 return True
             return False
@@ -2183,7 +2183,7 @@ class CommonM8(Base):
             # 开头字符必须是字母。
             # 允许特殊字符如点(.)，逗号(,)，连字符(-)，下划线(_)，等于号(=)。
             # 范例: cn=manager,ou=login, dc=domain,dc=com
-            dn = '^[a-zA-Z][a-zA-Z\-_\.\,\=]{5,127}$'
+            dn = r'^[a-zA-Z][a-zA-Z\-_\.\,\=]{5,127}$'
             if re.search(dn, s, re.I):
                 return True
             return False
@@ -2288,7 +2288,7 @@ class CommonM8(Base):
         def checkGroupName(name):
             # 角色组名称是一个64字母数字组成的字串。
             # 允许特殊字符如连字符和下划线。
-            dn = '^[\da-zA-Z\-_]{1,64}$'
+            dn = r'^[\da-zA-Z\-_]{1,64}$'
             if re.search(dn, name, re.I):
                 return True
             return False
@@ -2298,7 +2298,7 @@ class CommonM8(Base):
             # 开头字符必须是字母。
             # 允许特殊字符如点(.)，逗号(,)，连字符(-)，下划线(_)，等于号(=)。
             # 范例: cn=manager,ou=login, dc=domain,dc=com
-            dn = '^[a-zA-Z][a-zA-Z\-_\.\,\=]{5,127}$'
+            dn = r'^[a-zA-Z][a-zA-Z\-_\.\,\=]{5,127}$'
             if re.search(dn, s, re.I):
                 return True
             return False
@@ -4772,7 +4772,7 @@ class CommonM8(Base):
             file_name = ""
             file_path = os.path.abspath("..")
             args.fileurl = os.path.join(file_path, file_name)
-        elif re.search("^[C-Zc-z]\:$", args.fileurl, re.I):
+        elif re.search(r"^[C-Zc-z]\:$", args.fileurl, re.I):
             file_name = ""
             file_path = os.path.abspath(args.fileurl + "\\")
             args.fileurl = os.path.join(file_path, file_name)
@@ -4801,7 +4801,7 @@ class CommonM8(Base):
             args.fileurl = os.path.join(file_path, str(file_name))
         else:
             file_name = str(file_name)
-            p = '\.tar\.gz$'
+            p = r'\.tar\.gz$'
             if not re.search(p, file_name, re.I):
                 checkparam_res.State("Failure")
                 checkparam_res.Message(["Filename should be xxx.tar.gz"])
@@ -5097,7 +5097,7 @@ class CommonM8(Base):
             file_name = ""
             file_path = os.path.abspath("..")
             args.file_url = os.path.join(file_path, file_name)
-        elif re.search("^[C-Zc-z]\:$", args.file_url, re.I):
+        elif re.search(r"^[C-Zc-z]\:$", args.file_url, re.I):
             file_name = ""
             file_path = os.path.abspath(args.file_url + "\\")
             args.file_url = os.path.join(file_path, file_name)
@@ -5115,7 +5115,7 @@ class CommonM8(Base):
             file_name = client.host + "-downtime-" + logtime + ".jpeg"
             args.file_url = os.path.join(file_path, file_name)
         else:
-            p = '\.jpeg$'
+            p = r'\.jpeg$'
             if not re.search(p, file_name, re.I):
                 checkparam_res.State("Failure")
                 checkparam_res.Message("Filename should be xxx.jpeg")
@@ -5401,7 +5401,7 @@ class CommonM8(Base):
             file_name = ""
             file_path = os.path.abspath("..")
             args.file_url = os.path.join(file_path, file_name)
-        elif re.search("^[C-Zc-z]\:$", args.file_url, re.I):
+        elif re.search(r"^[C-Zc-z]\:$", args.file_url, re.I):
             file_name = ""
             file_path = os.path.abspath(args.file_url + "\\")
             args.file_url = os.path.join(file_path, file_name)
@@ -5419,7 +5419,7 @@ class CommonM8(Base):
             file_name = client.host + "-downtime-" + logtime + ".tar.gz"
             args.file_url = os.path.join(file_path, file_name)
         else:
-            p = '\.jpeg$'
+            p = r'\.jpeg$'
             if not re.search(p, file_name, re.I):
                 checkparam_res.State("Failure")
                 checkparam_res.Message("Filename should be xxx.jpeg")
@@ -7479,11 +7479,11 @@ class CommonM8(Base):
         return res
 
     def _validate_64_str(self, input_str):
-        pattern = '^[a-zA-Z0-9\-\_\. ]{1,64}$'
+        pattern = r'^[a-zA-Z0-9\-\_\. ]{1,64}$'
         return bool(re.search(pattern, input_str, re.I))
 
     def _validate_128_str(self, input_str):
-        pattern = '^[a-zA-Z0-9\-\_\. ]{1,128}$'
+        pattern = r'^[a-zA-Z0-9\-\_\. ]{1,128}$'
         return bool(re.search(pattern, input_str, re.I))
 
     def _validate_2_str(self, input_str):
@@ -7732,7 +7732,7 @@ def filePath(flagtype, args):
     elif args.fileurl == "..":
         file_name = file_name_init
         file_path = os.path.abspath("..")
-    elif re.search("^[C-Zc-z]\:$", args.fileurl, re.I):
+    elif re.search(r"^[C-Zc-z]\:$", args.fileurl, re.I):
         file_name = file_name_init
         file_path = os.path.abspath(args.fileurl + "\\")
     else:
